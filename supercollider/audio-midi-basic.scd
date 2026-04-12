@@ -1,8 +1,17 @@
 s.boot;
 
 (
+var pitch = 4.rand*12 + 36 + [0,4,7,11].choose;
+var vel = 127.rand;
+[pitch, vel].postln;
+~midi.noteOn(0, pitch, vel);
+~midi.noteOff(0, pitch, vel);
+)
+
+(
 MIDIClient.init;
-~midi = MIDIOut.newByName("To iipyper 1", "To iipyper 1").latency_(0);
+~midi = MIDIOut.newByName("IAC Driver", "Bus 1").latency_(0);
+// ~midi = MIDIOut.newByName("To iipyper 1", "To iipyper 1").latency_(0);
 // ~midi = MIDIOut.newByName("fluidsynth", "fluidsynth").latency_(0);
 
 ~get_pitchbend = {
@@ -26,7 +35,8 @@ Ndef(\analyzer, {
 		var duty = Schmidt.kr(amp / onset_amp - onsets, 0.1, 0.99);
 		var bend = Sanitize.kr(~get_pitchbend.(pitch));
 
-		duty = Trig1.kr(duty, 0.05); // min length + rate limit
+		duty = duty + Trig1.kr(duty, 0.05); // min length + rate limit
+
 
 		SendReply.kr(duty, '/onset_pitch', [i]++pitch++[onset_amp]);
 		SendReply.kr(1-duty, '/onset_pitch', [i]++DC.kr(0));

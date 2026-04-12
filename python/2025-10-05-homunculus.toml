@@ -1,0 +1,238 @@
+# [[control]]
+# name = 'steer_pitch'
+# control_change = [1, 74]
+# value = 0.5
+# range = [0, 1]
+
+[[control]]
+name = 'steer_density'
+control_change = [2, 75]
+value = 0.45
+range = [0, 1]
+
+# NOTE add ability to set based on control note
+[[control]]
+name = 'steer_rate'
+control_change = [3, 76]
+# value = 0.5
+value = 0.4
+range = [0, 1]
+# note_value = {112=0.5, 114=0}
+
+# [[control]]
+# name = 'steer_velocity'
+# control_change = [4, 77]
+# value = 0.5
+# range = [0, 1]
+
+[[control]]
+name = 'timing_temp'
+control_change = [5, 78]
+value = 0.2
+range = [0, 1]
+
+# [[control]]
+# name = 'rhythm_temp'
+# control_change = [6, 79]
+# # value = 0.9
+# value = 1
+# range = [0, 1]
+
+# [[action]]
+# name = 'reset'
+# control_change = [4, 77]
+
+# [[action]]
+# name = 'query'
+
+# [[action]]
+# name = 'mute'
+
+[[action]]
+name = 'preset_reset'
+control_change = [9, 36]
+note = [112]
+value = 0
+
+[[action]]
+name = 'preset'
+control_change = [10, 38]
+note = [113]
+value = 1
+
+[[action]]
+name = 'preset'
+control_change = [11, 40]
+note = [114]
+value = 2
+
+[[action]]
+name = 'preset'
+control_change = [12, 42]
+note = [115]
+value = 3
+
+[[action]]
+name = 'preset'
+control_change = [13, 45]
+note = [116]
+value = 4
+
+# [[action]]
+# name = 'preset'
+# control_change = [14, 47]
+# note = [117]
+# value = 5
+
+# [[action]]
+# name = 'preset'
+# control_change = [15, 50]
+# note = [118]
+# value = 6
+
+[[action]]
+# name = 'preset_reset'
+name = 'mute'
+# control_change = [15, 50]
+note = [119]
+# value = 7
+
+[[action]]
+name = 'stop'
+control_change = [16, 46]
+note = [120]
+
+# here you can set the default channel values which presets are applied on top of
+# NOTE: most settings have a hard coded default under this,
+# but only MIDI messages defined here will have a default value. for example:
+# if you set cc.10=64 in preset A, but not here or preset B, 
+# switching to preset B won't 'unset' CC 10
+[default]
+duration=[0.05, 5]
+punch_out_after=0.25
+channel.1.cc.10=0
+channel.2.cc.10=127
+channel.3.cc.10=0
+channel.4.cc.10=127
+channel.5.cc.10=0
+channel.6.cc.10=127
+channel.7.cc.10=0
+channel.8.cc.10=127
+
+[[preset]]
+name = "perc"
+# prompt = "/Users/victor/Library/CloudStorage/OneDrive-Menntaský/lab-notebook/notochord/frikirkjan-2025/prompts/frikirkjan-notochord.mid"
+# prompt_channel_order=[3,2,1,8]
+channel.1.mute=false
+channel.2.mute=false
+channel.3.mute=false
+channel.4.mute=false
+channel.5.mute=true
+channel.6.mute=true
+channel.1.mode = "input"
+channel.2.mode = "input"
+channel.3.mode = "input"
+channel.4.mode = "input"
+channel.1.inst = 9
+channel.2.inst = 10
+channel.3.inst = 109
+channel.4.inst = 114
+channel.5.inst = 9
+channel.6.inst = 10
+channel.7.inst = 109
+channel.8.inst = 114
+channel.5.poly=[0,1]
+channel.6.poly=[0,1]
+channel.7.poly=[0,1]
+channel.8.poly=[0,1]
+
+[[preset]]
+name = "island"
+prompt = "~/data/lmd"
+# prompt_channel_order='main_keyboard_first'
+# prompt_channel_order=[1,9,2,5,3,4,6,7,8,10]
+# prompt_channel_order=[0,8,1,4,2,3,5,6,7,9]
+prompt_channel_order=[5,6,1,7,3,4,8,9,2,10]
+seed = 45
+channel.1.mode="input"
+channel.2.mode="input"
+channel.3.mode="input"
+channel.4.mode="input"
+# channel.1.cc.7=100
+
+
+[[preset]]
+name = "release"
+prompt = "~/Downloads/DYLAN.I shall be released.mid"
+prompt_merge_channels = true
+channel.1.punch_in = true
+channel.2.punch_in = true
+channel.3.punch_in = true
+channel.4.punch_in = true
+channel.10.punch_in = false
+channel.3.mute = false
+
+[[preset]]
+name = "breath"
+channel.1.mute=false
+channel.2.mute=false
+channel.3.mute=false
+channel.4.mute=false
+channel.5.mute=true
+channel.6.mute=true
+channel.1.punch_in = true
+channel.2.punch_in = true
+channel.3.punch_in = true
+channel.4.punch_in = true
+channel.1.inst = 122
+channel.2.inst = 122
+channel.3.inst = 122
+channel.4.inst = 122
+channel.5.inst = 10
+channel.6.inst = 9
+
+[[preset]]
+name = "bell"
+channel.1.mute=false
+channel.2.mute=false
+channel.3.mute=false
+channel.4.mute=false
+channel.1.punch_in = true
+channel.2.punch_in = true
+channel.3.punch_in = true
+channel.4.punch_in = true
+channel.1.inst = 113
+channel.2.inst = 113
+channel.3.inst = 113
+channel.4.inst = 113
+
+[[preset]]
+name = "clav"
+channel.1.mode="input"
+channel.2.mode="input"
+channel.3.mode="input"
+channel.4.mode="input"
+channel.5.mode="follow"
+channel.6.mode="follow"
+channel.7.mode="follow"
+channel.8.mode="follow"
+channel.1.mute=false
+channel.2.mute=false
+channel.3.mute=false
+channel.4.mute=false
+channel.5.mute=false
+channel.6.mute=false
+channel.7.mute=false
+channel.8.mute=false
+channel.1.inst = 8
+channel.2.inst = 8
+channel.3.inst = 8
+channel.4.inst = 8
+channel.5.inst = 8
+channel.6.inst = 8
+channel.7.inst = 8
+channel.8.inst = 8
+channel.5.source = 1
+channel.6.source = 2
+channel.7.source = 3
+channel.8.source = 4

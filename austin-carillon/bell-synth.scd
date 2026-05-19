@@ -2,22 +2,22 @@
 s.options.numWireBufs = 512;
 s.options.memSize = 8192*256;
 
-~bell = 0;
+~bell = 56;
 
 m = SimpleMIDIFile.read("/Users/victor/Dropbox/hallgrimskirkja-soundwalk-workshop/bell-body-organ/iceland-quarters.mid");
 // m = SimpleMIDIFile.read("/Users/victor/Library/CloudStorage/OneDrive-Menntaský/lab-notebook/notochord/frikirkjan-2025/prompts/frikirkjan-notochord.mid");
 
 ~tables = [
-	CSVFileReader.read("/Users/victor/Dropbox/austin-carillon/csv/"++~bell++".csv").collect(_.collect(_.interpret)),
-	CSVFileReader.read("/Users/victor/Dropbox/austin-carillon/csv_negative/"++~bell++".csv").collect(_.collect(_.interpret)),
-	CSVFileReader.read("/Users/victor/Dropbox/austin-carillon/csv_negative_down/"++~bell++".csv").collect(_.collect(_.interpret))
+	CSVFileReader.read("/Users/victor/Library/CloudStorage/Dropbox/austin-carillon/recordings-apr27/austin-recordings-edit/austin_csv/"++~bell++".csv").collect(_.collect(_.interpret)),
+	CSVFileReader.read("/Users/victor/Library/CloudStorage/Dropbox/austin-carillon/recordings-apr27/austin-recordings-edit/austin_csv_negative/"++~bell++".csv").collect(_.collect(_.interpret)),
+	CSVFileReader.read("/Users/victor/Library/CloudStorage/Dropbox/austin-carillon/recordings-apr27/austin-recordings-edit/austin_csv_negative_down/"++~bell++".csv").collect(_.collect(_.interpret))
 ];
 
 // ~table = ~table.sort{ arg a, b; a[2] > b[2] }; // sort by longest decay
 // ~table = ~table.sort{ arg a, b; a[2] < b[2] }; // sort by shortest decay
 
 // ~table = ~table.sort{ arg a, b; a[0] > b[0] }; // sort by frequency descending
-~table = ~tables.collect(_.sort{ arg a, b; a[0] < b[0] }); // sort by frequency ascending
+~tables = ~tables.collect(_.sort{ arg a, b; a[0] < b[0] }); // sort by frequency ascending
 
 // ~table = ~table.sort{ arg a, b; a[1] > b[1] }; // sort by amplitude descending
 // ~table = ~table.sort{ arg a, b; a[1] < b[1] }; // sort by amplitude ascending
@@ -257,7 +257,7 @@ s.waitForBoot{
 				partial
 			};
 
-			sig = Mix(sig) / 4;
+			sig = Mix(sig) ;/// 4;
 			sig;
 
 		}).play;
@@ -268,6 +268,11 @@ s.waitForBoot{
 	// Synth(\bell_haas);
 }
 )
+
+
+// master limiter
+// austin bell indexing
+// delayed upper partials -- extension/compression
 
 Synth(\bell_detune, [decay_scale:5]);
 Synth(\bell_detune_down, [decay_scale:5]);
